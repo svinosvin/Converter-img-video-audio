@@ -47,6 +47,7 @@ def convert_media(input_file: str, output_folder: str, target_format: str) -> Pa
             command,
             capture_output=True,
             check=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             text=True,
         )
     except FileNotFoundError as exc:
